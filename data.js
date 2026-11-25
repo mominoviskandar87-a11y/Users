@@ -11,7 +11,7 @@ export const  users = [
   { id: 10, name: "Nigora Sobirova", email: "nigora@example.com", role: "user", isActive: true }
 ];
 
-const students = [
+export const students = [
   { id: 101, fullName: "Sardor Qodirov", age: 20, course: "Frontend Development", grade: 92, isGraduated: false },
   { id: 102, fullName: "Nilufar Azimova", age: 19, course: "UI/UX Design", grade: 88, isGraduated: false },
   { id: 103, fullName: "Bekzod Nurmatov", age: 22, course: "Backend Development", grade: 95, isGraduated: true },

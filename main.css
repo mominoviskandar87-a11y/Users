@@ -373,3 +373,107 @@ nav {
 .hidden{
   display: none;
 }
+
+
+/* ============================================================================================ */
+.students-wrapper{
+  padding-top: 60px;
+  display: flex;
+  flex-wrap: wrap;
+}
+
+.students-container{
+  display: flex;
+  gap: 40px;
+  align-items: center;
+  flex-wrap: wrap;
+  justify-content: space-between;
+}
+.student-card {
+  width: 300px;
+  padding: 20px;
+  border-radius: 16px;
+  background: #ffffff;
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.1);
+  font-family: Arial, sans-serif;
+}
+
+.student-card__header {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 16px;
+}
+
+.student-card__avatar {
+  width: 52px;
+  height: 52px;
+  border-radius: 50%;
+  background: #6c5ce7;
+  color: #fff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: bold;
+}
+
+.student-card__name {
+  margin: 0;
+  font-size: 18px;
+  color: #2d3436;
+}
+
+.student-card__id {
+  font-size: 13px;
+  color: #888;
+}
+
+.student-card__info {
+  list-style: none;
+  margin: 0 0 16px;
+  padding: 0;
+}
+
+.student-card__info li {
+  display: flex;
+  justify-content: space-between;
+  padding: 8px 0;
+  border-bottom: 1px solid #eee;
+  font-size: 14px;
+  color: #636e72;
+}
+
+.student-card__info strong {
+  color: #2d3436;
+}
+
+.student-card__progress {
+  height: 8px;
+  border-radius: 4px;
+  background: #eee;
+  overflow: hidden;
+  margin-bottom: 16px;
+}
+
+.student-card__progress-bar {
+  height: 100%;
+  background: #00b894;
+}
+
+.student-card__status {
+  display: inline-block;
+  padding: 4px 12px;
+  border-radius: 20px;
+  font-size: 12px;
+  font-weight: bold;
+}
+
+.student-card__status--no {
+  background: #ffeaa7;
+  color: #b7791f;
+}
+
+.student-card__status--yes {
+  background: #d4f5e9;
+  color: #0a7f5a;
+}
