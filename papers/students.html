@@ -19,10 +19,68 @@
     </header>
 
     <main >
+        <section class="s-user">
+            <div class="container s-user-container">
+                <button class="add-student">Add students</button>
+            </div>
+        </section>
+
         <section class="students-wrapper">
             <div class="container students-container">
             </div>
 
+        </section>
+
+
+
+
+        <section class="modal-section">
+            <div class="modal" id="modal">
+  <div class="modal__content">
+    <div class="modal__header">
+      <h2 class="modal__title">Yangi student qo'shish</h2>
+      <button class="modal__close" id="closeModal" type="button">&times;</button>
+    </div>
+
+    <form class="modal__form" id="studentForm">
+      <label class="modal__group">
+        <span>To'liq ism</span>
+        <input type="text" id="fullName" placeholder="Ism familiya" required />
+      </label>
+
+      <label class="modal__group">
+        <span>Yosh</span>
+        <input type="number" id="age" min="1" max="100" required />
+      </label>
+
+      <label class="modal__group">
+        <span>Kurs</span>
+        <select id="course" required>
+          <option value="">Kursni tanlang</option>
+          <option value="UI/UX Design">UI/UX Design</option>
+          <option value="Frontend">Frontend</option>
+          <option value="Backend">Backend</option>
+          <option value="Python">Python</option>
+        </select>
+      </label>
+
+      <label class="modal__group">
+        <span>Baho (0-100)</span>
+        <input type="number" id="grade" min="0" max="100" required />
+      </label>
+
+      <label class="modal__check">
+        <input type="checkbox" id="isGraduated" />
+        <span>O'qishni tugatgan</span>
+      </label>
+
+      <div class="modal__actions">
+        <button type="reset" class="modal__btn modal__btn--reset">Reset</button>
+        <button type="submit" class="modal__btn modal__btn--submit">Submit</button>
+      </div>
+    </form>
+  </div>
+</div>
         </section>
 
 

@@ -27,9 +27,7 @@ function updateUi(arr){
            <li><span>Baho</span><strong>${grade}</strong></li>
          </ul>
 
-        <div class="student-card__progress">
-        <div class="student-card__progress-bar" style="width: 88%"></div>
-  </div>
+       
 
   <span class="student-card__status student-card__status--no">${isGraduated? `Tugatgan`: `Tugatmagan`}</span>
     </div>    
