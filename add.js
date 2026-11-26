@@ -44,16 +44,23 @@ formEl.addEventListener(`submit`, (e)=>{
   e.preventDefault();
   let formData=new FormData(e.target);
   let userData={
+    id: users.length==0? 1: users.at(-1).id+1,
     name: formData.get("name"),
     email: formData.get(`email`),
     role:formData.get(`role`),
     isActive:formData.get(`isActive`)? true: false
   }
-  console.log(userData);  
+  users.push(userData);
+  console.log(users);
+  updateUi(users)
+  e.target.reset();
+  closeModal();
+  // console.log(userData);  
 })
 
 
 function updateUi(arr){
+  usersWrapperEl.innerHTML="";
     arr.forEach((item)=> {
         let {id, name, email, role, isActive}=item;
         usersWrapperEl.innerHTML += `
