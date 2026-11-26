@@ -212,8 +212,7 @@ nav {
   position: fixed;
   inset: 0;
   background-color: rgba(17, 24, 39, 0.5);
-  backdrop-filter: blur(2px);
-  display: flex;
+  display: none;
   align-items: center;
   justify-content: center;
   padding: 16px;
@@ -221,7 +220,11 @@ nav {
   font-family: system-ui, -apple-system, sans-serif;
 }
 
-.modal {
+.modal-overlay.is-open {
+  display: flex;
+}
+
+.user-modal {
   width: 100%;
   max-width: 420px;
   background-color: #ffffff;

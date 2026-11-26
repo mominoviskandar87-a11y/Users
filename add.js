@@ -1,56 +1,58 @@
 import {users} from "./data.js";
-// import { students} from "./data.js";
-// console.log();
 
 
 const usersWrapperEl=document.querySelector(".users-container");
 const modalEl=document.querySelector(`.modal-overlay`)
 const btnEl=document.querySelector(`.add-user`)
 const closeBtnEl=document.querySelector(`.modal__close`)
-// const modallEl=document.querySelector(`.modal-section`)
 const formEl=document.querySelector(`#addUserForm`)
 
 
-// const studentsWrapperEl=document.querySelector(`.students-wrapper`)
-// console.log(studentsWrapperEl);
 
 
 
+// btnEl.addEventListener(`click`,()=>{
+//   modalEl.classList.remove(`hidden`)
+// });
 
-btnEl.addEventListener(`click`,()=>{
-
-  modalEl.classList.remove(`hidden`)
-});
-
-closeBtnEl.addEventListener(`click`, ()=>{
-  modalEl.classList.add(`hidden`)
-});
-
-// modallEl.addEventListener(`click`, ()=>{
-//    modalEl.classList.remove(`hidden`)
+// closeBtnEl.addEventListener(`click`,()=>{
+//   modalEl.classList.add(`hidden`)
 // })
+
+function closeModal() {
+  modalEl.classList.remove("is-open");
+  modalEl.setAttribute("aria-hidden", "true");
+}
+
+btnEl.addEventListener("click", () => {
+  modalEl.classList.add("is-open");
+  modalEl.setAttribute("aria-hidden", "false");
+});
+
+closeBtnEl.addEventListener("click", closeModal);
+
+modalEl.addEventListener("click", (e) => {
+  if (e.target === modalEl) closeModal();
+});
+
+document.addEventListener("keydown", (e) => {
+  if (e.key === "Escape") closeModal();
+});
+
 
 formEl.addEventListener(`submit`, (e)=>{
   e.preventDefault();
   let formData=new FormData(e.target);
-
   let userData={
     name: formData.get("name"),
     email: formData.get(`email`),
     role:formData.get(`role`),
     isActive:formData.get(`isActive`)? true: false
-
   }
-
-  console.log(userData);
-  
+  console.log(userData);  
 })
 
-document.addEventListener(`keydown`, (e)=>{
-  if(e.key===`Escape`){
-    modalEl.classList.add(`hidden`)
-  }
-})
+
 function updateUi(arr){
     arr.forEach((item)=> {
         let {id, name, email, role, isActive}=item;
@@ -79,37 +81,3 @@ updateUi(users);
 
 
 
-// function updateUi(arr){
-//   // studentsWrapperEl
-
-//   arr.forEach(item=>{
-//     studentsWrapperEl.innerHTML+= `
-//     <div class="student-card">
-//   <div class="student-card__header">
-//     <div class="student-card__avatar">NA</div>
-//     <div>
-//       <h3 class="student-card__name">Nilufar Azimova</h3>
-//       <span class="student-card__id">ID: 102</span>
-//     </div>
-//   </div>
-
-//   <ul class="student-card__info">
-//     <li><span>Yosh</span><strong>19</strong></li>
-//     <li><span>Kurs</span><strong>UI/UX Design</strong></li>
-//     <li><span>Baho</span><strong>88</strong></li>
-//   </ul>
-
-//   <div class="student-card__progress">
-//     <div class="student-card__progress-bar" style="width: 88%"></div>
-//   </div>
-
-//   <span class="student-card__status student-card__status--no">
-//     O'qishni tugatmagan
-//   </span>
-// </div>
-    
-//     `
-//   })
-// }
-
-// updateUi(students)
